@@ -10,6 +10,8 @@
     "DISABLE_TELEMETRY": "1"
   },
   "attribution": {
+    "commit": "",
+    "pr": "",
     "sessionUrl": false
   },
   "includeCoAuthoredBy": false,
@@ -38,6 +40,10 @@
     ]
   },
   "model": "opusplan",
+  "skillOverrides": {
+    "unifi-network:firewall-auditor": "off",
+    "unifi-network:firewall-manager": "off"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -62,14 +68,6 @@
       }
     ]
   },
-  "skillOverrides": {
-    "unifi-network:firewall-auditor": "off",
-    "unifi-network:firewall-manager": "off"
-  },
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "xhigh",
-  "agentPushNotifEnabled": false,
-  "skipAutoPermissionPrompt": true,
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -93,11 +91,14 @@
       }
     }
   },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "xhigh",
   "awaySummaryEnabled": false,
   "theme": "dark-ansi",
   "editorMode": "normal",
   "preferredNotifChannel": "notifications_disabled",
   "autoCompactEnabled": true,
+  "agentPushNotifEnabled": false,
   "autoMode": {
     "allow": [
       "$defaults",

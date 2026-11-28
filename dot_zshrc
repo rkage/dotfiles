@@ -94,7 +94,7 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 # Cache each tool's init script instead of spawning it on every startup.
 _cached_init fzf fzf --zsh
 _cached_init zoxide zoxide init zsh
-_cached_init atuin atuin init zsh --disable-up-arrow --disable-ai
+_cached_init atuin atuin init zsh --disable-ai
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 
 # Nord palette, carried over from fish's fish_frozen_theme.fish
