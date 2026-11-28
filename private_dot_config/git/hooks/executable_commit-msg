@@ -1,0 +1,13 @@
+#!/bin/sh
+# Global git hook (core.hooksPath): strips Claude/AI attribution trailers from
+# every commit message, regardless of what tool produced the commit. Backstop
+# for the Claude Code PreToolUse hook (~/.claude/no-claude-attribution-hook.sh),
+# which only sees commits Claude itself runs via its Bash tool.
+msg_file=$1
+
+sed -i.bak -E '/^[Cc]o-[Aa]uthored-[Bb]y:.*([Cc]laude|[Aa]nthropic)/d; /Generated with \[?Claude Code\]?/Id' "$msg_file"
+rm -f "$msg_file.bak"
+
+# Collapse any blank line(s) left behind at the very end of the message.
+sed -i.bak -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$msg_file"
+rm -f "$msg_file.bak"

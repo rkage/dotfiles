@@ -1,5 +1,4 @@
-# vim: set filetype=gitattributes shiftwidth=4 tabstop=4 expandtab :
-# git configuration
+# vim: set filetype=git_config shiftwidth=4 tabstop=4 expandtab :
 
 [user]
     signingkey = {{ onepasswordRead "op://Personal/e2mtrwnrr2yeo4axh2f3ukd3hm/public key" .onepasswordAccount }}
@@ -17,6 +16,7 @@
 
 [core]
     pager = delta
+    hooksPath = {{ .chezmoi.homeDir }}/.config/git/hooks
 
 [commit]
     gpgsign = true
