@@ -10,19 +10,20 @@ Ask before proceeding when requirements are ambiguous, the task would modify sig
 
 ## Git Workflow
 
-This is my personal computer — do NOT open pull requests by default.
+This is my personal computer, but not every repo ships the same way — check `git remote get-url origin` before the first commit to see which applies.
 
 1. Always fetch the latest changes from the remote repository before making any changes.
 2. Commit messages (and any PR titles) should follow the format `feat: <Summary>`, `fix: <Summary>`, or `chore: <Summary>`, where the summary starts with an uppercase letter. Use `chore:` for non user-facing changes.
-3. When a change is ready, commit it directly **and push** — always keep the remote up to date without being asked. Don't create a PR unless I explicitly request one.
-4. Only when I explicitly ask for a PR: open it as a draft with a concise single-sentence description.
+3. Ship by repo owner (`git remote get-url origin`):
+   - Mine (`github.com/rkage/*`): commit to main and push without being asked. PRs only when I ask, as drafts.
+   - `github.com/mcfio/*` and any other owner: PR-driven. Branch, commit, push the branch, and open a PR for every change, even small ones — do not push directly to main.
 
 ## Parallel sessions: one worktree each
 
 I often run several Claude sessions in the same repo at once. They share one git index and working tree, so a plain `git commit` can sweep in another session's staged files, and edits collide (2026-10-01: my commit landed under another session's message, and pushes carried each other's commits).
 
 - **Before the first edit in a git repo, run ListAgents.** If another session is working in the same repo (session names start with the repo's directory name, e.g. `claude-skills-a2`), call **EnterWorktree** and do all the work there. To start a parallel session yourself: `claude -w <short-name>`.
-- **Ship from the worktree:** commit on its branch, then `git fetch && git rebase origin/main && git push origin HEAD:main`. Still no PRs (see Git Workflow). Push promptly; an unpushed worktree drifts.
+- **Ship from the worktree:** commit on its branch, apply the owner-based rule from Git Workflow — for mine, `git fetch && git rebase origin/main && git push origin HEAD:main`; for other owners, push the branch and open a PR. Push promptly; an unpushed worktree drifts.
 - **Gitignored files** (credentials, tfvars) are snapshots copied in from the main checkout via the repo's `.worktreeinclude`. Change them only in the main checkout.
 - **Never touch another session's files or staged changes.** Outside a worktree, always commit with explicit paths: `git commit -- <paths>`.
 - **When done,** remove the worktree, don't keep it. ExitWorktree `remove` refuses when the branch's commits are on `origin/main` but not on local `main` (always true after `push origin HEAD:main`); once `git branch -r --contains HEAD` lists `origin/main` and `git status` is clean, nothing can be lost, so pass `discard_changes: true`. The SessionStart hook `worktree-hygiene.sh` removes any finished worktree left behind after an hour idle.
