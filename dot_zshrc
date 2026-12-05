@@ -45,14 +45,12 @@ for f in $HOME/.config/zsh/conf.d/*.zsh(N); do
 done
 
 # ========================================
-# Keys: emacs mode, Up/Down search history by what's already typed
+# Keys: emacs mode, Up/Down substring-search history (fish-style, zsh-history-substring-search)
 # ========================================
 bindkey -e
-autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
-zle -N up-line-or-beginning-search
-zle -N down-line-or-beginning-search
-bindkey '^[[A' up-line-or-beginning-search   '^[OA' up-line-or-beginning-search
-bindkey '^[[B' down-line-or-beginning-search '^[OB' down-line-or-beginning-search
+source $HOMEBREW_PREFIX/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+bindkey '^[[A' history-substring-search-up   '^[OA' history-substring-search-up
+bindkey '^[[B' history-substring-search-down '^[OB' history-substring-search-down
 bindkey '^[[1;5C' forward-word '^[[1;5D' backward-word   # Ctrl-Left/Right
 bindkey '^[[1;3C' forward-word '^[[1;3D' backward-word   # Opt-Left/Right
 bindkey '^[[H' beginning-of-line '^[[F' end-of-line '^[[3~' delete-char
@@ -94,7 +92,7 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 # Cache each tool's init script instead of spawning it on every startup.
 _cached_init fzf fzf --zsh
 _cached_init zoxide zoxide init zsh
-_cached_init atuin atuin init zsh --disable-ai
+_cached_init atuin atuin init zsh --disable-up-arrow --disable-ai
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 
 # Nord palette, carried over from fish's fish_frozen_theme.fish
