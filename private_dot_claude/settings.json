@@ -44,6 +44,16 @@
             "type": "command",
             "command": "bash ~/.claude/no-claude-attribution-hook.sh",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/git-push-guard-hook.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/cluster-destructive-guard-hook.sh",
+            "timeout": 5
           }
         ]
       }
