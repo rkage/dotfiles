@@ -22,8 +22,7 @@ clipboard-paste-protection = true
 
 macos-non-native-fullscreen = visible-menu
 macos-option-as-alt = left
-# macos-titlebar-style = tabs
-macos-titlebar-style = native
+macos-titlebar-style = tabs
 
 desktop-notifications = true
 notify-on-command-finish = unfocused
