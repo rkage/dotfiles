@@ -8,3 +8,4 @@ style = "compact"
 inline_height = 20
 enter_accept = false      # Enter puts the command on the line to edit; doesn't run it
 secrets_filter = true     # don't record lines that look like tokens/keys
+sync_address = "https://atuin.milton.mcf.io"
