@@ -1,20 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "apiKeyHelper": "/Users/nick/.claude/litellm-key-helper.sh",
   "cleanupPeriodDays": 365,
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://litellm.milton.mcf.io",
-    "ENABLE_TOOL_SEARCH": "true",
-    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
-    "DISABLE_NON_ESSENTIAL_MODEL_CALLS": "1",
-    "DISABLE_TELEMETRY": "1"
-  },
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
       "Bash(grep:*)",
@@ -35,14 +26,14 @@
       "Bash(base64:*)",
       "Bash(column:*)"
     ],
+    "defaultMode": "auto",
     "additionalDirectories": [
       "~"
     ]
   },
-  "model": "opusplan",
+  "model": "sonnet",
   "skillOverrides": {
-    "unifi-network:firewall-auditor": "off",
-    "unifi-network:firewall-manager": "off"
+    "superpowers:test-driven-development": "off"
   },
   "hooks": {
     "PreToolUse": [
@@ -85,9 +76,10 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "unifi-network@unifi-plugins": true,
+    "unifi-network@unifi-plugins": false,
     "superpowers@anthropic-plugin-directory": true,
-    "ai-commit-gen@claude-code-plugins-plus": true
+    "ai-commit-gen@claude-code-plugins-plus": false,
+    "swift-lsp@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "unifi-plugins": {
@@ -105,6 +97,7 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "xhigh",
+  "advisorModel": "opus",
   "awaySummaryEnabled": false,
   "theme": "dark-ansi",
   "editorMode": "normal",
