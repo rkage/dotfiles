@@ -24,7 +24,13 @@
       "Bash(which:*)",
       "Bash(jq:*)",
       "Bash(base64:*)",
-      "Bash(column:*)"
+      "Bash(column:*)",
+      "Bash(op vault list *)",
+      "Bash(op vault get *)",
+      "Bash(op account list *)",
+      "Bash(op account get *)",
+      "Bash(op whoami *)",
+      "Bash(op item list *)"
     ],
     "defaultMode": "auto",
     "additionalDirectories": [
