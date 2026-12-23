@@ -37,14 +37,16 @@
       "~"
     ],
     "ask": [
-      "Bash(op read *)",
-      "Bash(op item get *)",
-      "Bash(op document get *)",
       "Bash(op item create *)",
       "Bash(op item edit *)",
       "Bash(op item delete *)",
-      "Bash(op run *)",
-      "Bash(op inject *)"
+      "Bash(op run *)"
+    ],
+    "deny": [
+      "Bash(op document get *)",
+      "Bash(op inject *)",
+      "Bash(op item get *)",
+      "Bash(op read *)"
     ]
   },
   "model": "sonnet",
