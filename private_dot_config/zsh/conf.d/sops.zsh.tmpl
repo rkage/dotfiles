@@ -1,6 +1,6 @@
 # vim: set filetype=zsh shiftwidth=2 tabstop=2 expandtab :
 
-# The age key stays in 1Password, so each use needs its authorization and no copy sits on disk.
-if (( ${+commands[op]} )); then
+# The age key stays in 1Password behind its authorization, so no copy sits on disk.
+if (( ${+commands[sops]} )); then
   export SOPS_AGE_KEY_CMD='op document get "AGE Secret Key" --account {{ .onepasswordAccount }}'
 fi
