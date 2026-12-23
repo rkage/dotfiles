@@ -2,6 +2,10 @@
 
 [user]
     signingkey = {{ onepasswordRead "op://Personal/e2mtrwnrr2yeo4axh2f3ukd3hm/public key" .onepasswordAccount }}
+    {{- if .personal }}
+    name = {{ onepasswordRead "op://Personal/n2we4mvp4fhanjzwgw6meo6gcy/name" .onepasswordAccount }}
+    email = {{ onepasswordRead "op://Personal/n2we4mvp4fhanjzwgw6meo6gcy/email" .onepasswordAccount }}
+    {{- end }}
 
 [alias]
     s = status -sb
@@ -95,11 +99,9 @@
     branch = false
 
 {{ if .personal -}}
-[includeIf "hasconfig:remote.*.url:git@github.com:**/**"]
-    path = ~/.config/git/config.github
-[includeIf "hasconfig:remote.*.url:https://github.com/**"]
-    path = ~/.config/git/config.github
 [includeIf "hasconfig:remote.*.url:git@gitlab.com:**/**"]
+    path = ~/.config/git/config.gitlab
+[includeIf "hasconfig:remote.*.url:https://gitlab.com/**"]
     path = ~/.config/git/config.gitlab
 
 [url "git@gitlab.com:nick.mcfaul/"]
