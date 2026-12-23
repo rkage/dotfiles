@@ -97,6 +97,8 @@
 {{ if .personal -}}
 [includeIf "hasconfig:remote.*.url:git@github.com:**/**"]
     path = ~/.config/git/config.github
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path = ~/.config/git/config.github
 [includeIf "hasconfig:remote.*.url:git@gitlab.com:**/**"]
     path = ~/.config/git/config.gitlab
 
@@ -107,8 +109,6 @@
 [url "git@gitlab.com:"]
     pushInsteadOf = https://gitlab.com/
 
-[url "git@github.com:mcfio/"]
-    insteadOf = https://github.com/mcfio/
 [url "git@github.com:rkage/"]
     insteadOf = https://github.com/rkage/
 [url "git@github.com:"]
