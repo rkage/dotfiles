@@ -22,7 +22,7 @@ if (( ${+commands[kubectl]} )); then
   alias kscale='kubectl scale'
 fi
 
-if (( ${+commands[kubecolor]} )); then
+if [[ -z $CLAUDECODE ]] && (( ${+commands[kubecolor]} )); then
   export KUBECOLOR_FORCE_COLORS=auto
   alias kubectl='kubecolor'
   compdef kubecolor='kubectl'
