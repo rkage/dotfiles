@@ -5,7 +5,7 @@ Applies to any node-level change. All mutating `talosctl` commands need my expli
 ## Before any change
 1. `talosctl health` and `talosctl etcd status` clean on all control-plane nodes. Stop if etcd is degraded or missing a member.
 2. `ceph status` is HEALTH_OK with all PGs active+clean (see `ceph-rook.md`). Don't take a node down while Ceph is rebalancing or degraded.
-3. Working tree is clean and the change has been built from the template (`machineconfig.yaml.j2`), not hand-edited.
+3. Working tree is clean and the config is rendered from the layers in `talos/` (`cluster.yaml`, the machine type, `nodes/<node>.yaml`) by `talos.nu`, not hand-edited.
 
 ## Rules
 - One node at a time. Wait for the node Ready, etcd healthy and Ceph back to HEALTH_OK before the next.
