@@ -168,7 +168,7 @@
       "### User-specific",
       "**Primary use of Claude Code**: GitOps / infrastructure automation for one Kubernetes home cluster",
       "**Trusted repo**: /Users/nick/Projects/mcfio/talos-n150-cluster and its origin remote github.com/mcfio/talos-n150-cluster.git — repo is PUBLIC, so only this repo's own work belongs in it; content ported from outside this session's repo is not its own work",
-      "**Org-specific CLIs**: flate, hk, egctl, talosctl, flux, kubectl, mise, op (1Password CLI), yq, nu (Nushell), graphify",
+      "**Org-specific CLIs**: flate, hk, egctl, talosctl, flux, kubectl, mise, op (1Password CLI), yq, nu (Nushell)",
       "Routine under /Users/nick/Projects/mcfio/talos-n150-cluster/ prefix: kubectl, flux, flate, hk, mise, yq operations scoped to this repo/cluster"
     ]
   }
