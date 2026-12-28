@@ -2,3 +2,6 @@
 "github:home-operations/yayamlls" = "latest"
 "github:home-operations/kopiur" = "latest"
 "github:home-operations/flate" = "latest"
+
+[settings]
+disable_hints = ["optimized_mise_homebrew"]
