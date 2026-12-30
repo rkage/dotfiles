@@ -2,6 +2,8 @@
 # shellcheck disable=SC2034,SC2153,SC2086,SC2155
 
 if (( ${+commands[kubectl]} )); then
+  export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+
   alias k='kubectl'
   alias sk='kubectl -n kube-system'
   alias kg='kubectl get'

@@ -37,6 +37,9 @@ source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 bindkey '^I' menu-select
 bindkey -M menuselect '^M' .accept-line
 
+# Before conf.d: the cached init overwrites PATH
+_cached_init mise mise activate zsh
+
 # ========================================
 # conf.d-style drop-in dir, after compinit so files can use compdef
 # ========================================
@@ -78,8 +81,6 @@ alias ..='cd ../'
 alias ...='cd ../../'
 alias ~="cd ~"
 alias f='open -a Finder ./'
-
-_cached_init mise mise activate zsh
 
 # ========================================
 # fzf (Ctrl-T files, Alt-C dirs) + zoxide (z / zi) + atuin (Ctrl-R history)
