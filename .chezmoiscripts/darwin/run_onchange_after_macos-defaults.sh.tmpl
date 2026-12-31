@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# vim: set filetype=bash shiftwidth=2 tabstop=2 expandtab :
+
+# Asserts the macOS defaults declared in ~/.config/mise/config.toml.
+# Re-runs when that file changes: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+set -uo pipefail
+
+command -v mise >/dev/null || { echo "macos-defaults: mise not installed, skipping"; exit 0; }
+out=$(mise bootstrap macos defaults apply --yes 2>&1)
+echo "${out}"
+
+# mise doesn't relaunch apps, so do it only when something was written
+if [[ "${out}" == *"mise defaults: wrote"* ]]; then
+  killall Finder Dock SystemUIServer &>/dev/null || true
+fi

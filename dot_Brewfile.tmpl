@@ -23,6 +23,7 @@
   "zsh-syntax-highlighting"
   "zoxide"
   "chezmoi"
+  "mise"
 }}
 
 {{- $casks := list
@@ -34,7 +35,6 @@
 {{- if .personal }}
 {{- $brews = concat $brews (list
   "bash"
-  "mise"
   "coreutils"
   "age"
   "wget"

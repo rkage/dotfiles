@@ -2,3 +2,34 @@ min_version = "2026.12.22"
 
 [settings]
 disable_hints = ["optimized_mise_homebrew"]
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+NSAutomaticCapitalizationEnabled = false
+NSAutomaticSpellingCorrectionEnabled = false
+AppleShowAllExtensions = true
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+location = "{{ env.HOME }}/Desktop/Screenshots"
+type = "png"
+disable-shadow = true
+
+# Bottom-left hot corner sleeps the display
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+wvous-bl-corner = 10
+wvous-bl-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.CrashReporter"]
+DialogType = "none"
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXEnableExtensionChangingWarning = false
+ShowPathbar = true
+ShowStatusBar = true
+_FXShowPosixPathInTitle = true
+_FXSortFoldersFirst = true
+FXDefaultSearchScope = "SCcf"
+FXPreferredViewStyle = "Nlsv"
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
