@@ -6,7 +6,6 @@ only = [
   "brew_formula",
   "brew_cask",
   "mise",
-  "chezmoi",
   "vim",
   "krew",
   "claude_code_plugins",
