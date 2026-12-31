@@ -1,0 +1,13 @@
+# Allowlist: a new tool isn't updated until its step is added here.
+[misc]
+only = [
+  "system",
+  "mas",
+  "brew_formula",
+  "brew_cask",
+  "mise",
+  "chezmoi",
+  "vim",
+  "krew",
+  "claude_code_plugins",
+]
