@@ -1,7 +1,4 @@
-[tools]
-"github:home-operations/yayamlls" = "latest"
-"github:home-operations/kopiur" = "latest"
-"github:home-operations/flate" = "latest"
+min_version = "2026.12.22"
 
 [settings]
 disable_hints = ["optimized_mise_homebrew"]
