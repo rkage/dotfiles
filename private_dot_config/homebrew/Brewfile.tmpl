@@ -1,5 +1,5 @@
 # vim: set filetype=Helm shiftwidth=2 tabstop=2 expandtab :
-# Install with: brew bundle
+# Install with: brew bundle --global
 
 {{- $brews := list
   "git"
@@ -13,6 +13,7 @@
   "fd"
   "ripgrep"
   "jq"
+  "lazywalker/tap/rgrc"
   "eza"
   "bat"
   "starship"
@@ -58,7 +59,7 @@ mas "Numbers: Make Spreadsheets", id: 361304891
 {{- end }}
 
 {{ range ($brews | sortAlpha | uniq) -}}
-brew "{{ . }}"
+brew "{{ . }}"{{ if contains "/" . }}, trusted: true{{ end }}
 {{ end -}}
 
 {{ range ($casks | sortAlpha | uniq) }}

@@ -16,6 +16,7 @@ export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}";
 
 export HOMEBREW_NO_ANALYTICS=1
 export HOMEBREW_NO_ENV_HINTS=1
+export HOMEBREW_BUNDLE_FILE_GLOBAL="$HOME/.config/homebrew/Brewfile"
 
 # Keg-only curl (OpenSSL, HTTP/3) ahead of system curl.
 if [ -x /opt/homebrew/opt/curl/bin/curl ]; then
