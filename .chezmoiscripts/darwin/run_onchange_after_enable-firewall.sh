@@ -3,11 +3,9 @@
 
 # Asserts the macOS application firewall is on, with stealth mode.
 #
-# Runs on every apply (plain `run_`, not `run_onchange_`) so it re-asserts if
-# something flips it back off — but reads state first and only escalates to
-# sudo when a change is actually needed, so the common case prompts for
-# nothing. Deliberately not coupled to the WireGuard tunnel: inbound filtering
-# is worth having everywhere, and an on-demand tunnel gives no hook to key off.
+# Reads state first and only escalates to sudo when a change is needed.
+# Deliberately not coupled to the WireGuard tunnel: inbound filtering is worth
+# having everywhere, and an on-demand tunnel gives no hook to key off.
 #
 # Not using `-e`: a flag a future macOS removes shouldn't abort the rest.
 set -uo pipefail
